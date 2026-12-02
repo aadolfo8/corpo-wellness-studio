@@ -40,23 +40,33 @@ const acts: Act[] = [
     anchor: "fisioterapia",
     index: "01",
     title: "Fisioterapia",
-    lead: "Para dolor, lesiones y recuperación. Valoramos, te explicamos lo que vemos y tratamos.",
+    lead: "Cada persona es única, y su tratamiento también debe serlo. Por eso, comenzamos con una valoración exhaustiva e individualizada para conocer tus necesidades y encontrar el origen de tu problema. A partir de ahí, diseñamos un plan de tratamiento totalmente adaptado a ti, que evoluciona según tus avances y las necesidades de cada momento, acompañándote en cada etapa de tu recuperación.",
     cta: "Pedir cita de fisioterapia ↗",
     chapters: [
       {
         slot: "ecografia",
         title: "Ecografía en consulta",
-        text: "Vemos músculos, tendones y ligamentos en tiempo real durante la valoración. Es lo que nos diferencia.",
+        text: "Diagnóstico, valoración y tratamiento de patologías",
       },
       {
-        slot: "fisio-manual",
-        title: "Terapia manual",
-        text: "El trabajo con las manos, en el centro del tratamiento, combinado con la tecnología que necesita cada caso.",
+        slot: "ecografia-invasiva",
+        title: "Ecografía invasiva",
+        text: "Punción seca ecoguiada, electrolisis percutánea (EPI) y neuromodulación ecoguiada",
+      },
+      {
+        slot: "fisio-diatermia",
+        title: "Diatermia",
+        text: "Lesiones musculares, articulares, postoperatorio, dolor agudo y crónico",
       },
       {
         slot: "fisio-ondas",
-        title: "Diatermia, ondas de choque y presoterapia",
-        text: "Herramientas que podemos sumar al tratamiento cuando tu caso lo pide.",
+        title: "Ondas de choque",
+        text: "Tendinopatías, tendinosis y calcificaciones",
+      },
+      {
+        slot: "fisio-presoterapia",
+        title: "Presoterapia",
+        text: "Recuperaciones deportivas, retención de líquidos, linfedema y lipedema",
       },
     ],
   },
@@ -211,7 +221,9 @@ const Pausa = () => {
       <section className="pausa-hero" aria-labelledby="pausa-title">
         <div className="pausa-hero-content">
           <p className="pausa-eyebrow">Clínica Corpo · Ronda Sur, Murcia</p>
-          <h1 id="pausa-title">Cuidar el cuerpo, <em>y moverlo.</em></h1>
+          <h1 id="pausa-title" key={heroFocus}>
+            <em>{heroFocus === "fisio" ? "Centro de fisioterapia especializada" : "Fuerza, control, equilibrio"}</em>
+          </h1>
 
           <ul className="pausa-hero-switch" style={{ "--rotate": `${ROTATE_MS}ms` } as CSSProperties}>
             {heroItems.map((item) => (

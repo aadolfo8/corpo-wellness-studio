@@ -16,6 +16,7 @@ export type MediaSlot =
   | "fisio-ondas"
   | "fisio-presoterapia"
   | "ecografia"
+  | "ecografia-invasiva"
   | "clinica";
 
 export type Media = { kind: "image" | "video"; src: string };

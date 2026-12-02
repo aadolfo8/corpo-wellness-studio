@@ -33,3 +33,6 @@ Unsplash (licencia Unsplash, uso comercial gratuito, sin atribución obligatoria
 
 - fisio-presoterapia: no hay foto libre de presoterapia que no exija atribución. Mientras no exista
   `fisio-presoterapia.jpg`, la tarjeta muestra un icono. Lo ideal es una foto del equipo de la clínica.
+
+- ecografia-invasiva.jpg: https://commons.wikimedia.org/wiki/File:Dry_Needling_on_forearm_2.jpg (CC BY-SA 4.0)
+- fisio-presoterapia.jpg: https://commons.wikimedia.org/wiki/File:IPK.JPG (CC BY-SA 4.0)

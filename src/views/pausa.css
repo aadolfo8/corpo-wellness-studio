@@ -46,7 +46,7 @@
 
 /* Portada: texto a la izquierda y las dos fotos cuadradas a la derecha. */
 .pausa-hero { align-items: center; display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); min-height: 100svh; padding: calc(var(--pausa-nav) + 1.5rem) var(--pausa-gutter) 5.5rem; }
-.pausa-hero h1 { font-size: clamp(3rem, min(7vw, 12vh), 7.6rem); letter-spacing: -0.03em; line-height: 0.95; max-width: 11ch; }
+.pausa-hero h1 { font-size: clamp(3rem, min(7vw, 12vh), 7.6rem); letter-spacing: -0.03em; line-height: 0.95; max-width: 14ch; }
 .pausa-hero h1 em { color: var(--pausa-beige); display: block; }
 .pausa-hero-switch { display: grid; gap: clamp(1rem, 3vw, 3rem); grid-template-columns: repeat(2, minmax(0, 20rem)); list-style: none; margin: clamp(2rem, 6vh, 3.5rem) 0 0; padding: 0; }
 .pausa-hero-switch a { border-top: 1px solid rgba(245, 239, 227, 0.3); display: grid; gap: 0.3rem; opacity: 0.6; padding-top: 1rem; position: relative; transition: opacity 400ms ease; }
