@@ -1,7 +1,7 @@
 /* Reset mínimo y estilos base comunes a todas las páginas. Cada propuesta lleva su propia hoja (src/views/*.css). */
 *, *::before, *::after { border: 0 solid; box-sizing: border-box; }
 
-html { line-height: 1.5; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { font-size: 14px; line-height: 1.5; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
   background: #f5efe3;
