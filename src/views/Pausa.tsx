@@ -21,7 +21,7 @@ const heroItems: { id: Focus; index: string; title: string; text: string; href: 
   { id: "pilates", index: "02", title: "Pilates Máquina", text: "Reformer en grupos reducidos", href: "#pilates" },
 ];
 
-type Chapter = { title: string; text: string; slot: MediaSlot };
+type Chapter = { title: string; text?: string; slot: MediaSlot };
 
 type Act = {
   id: Focus;
@@ -30,6 +30,7 @@ type Act = {
   title: string;
   lead: string;
   cta: string;
+  ctaUrl: string;
   chapters: Chapter[];
 };
 
@@ -42,6 +43,7 @@ const acts: Act[] = [
     title: "Fisioterapia",
     lead: "Cada persona es única, y su tratamiento también debe serlo. Por eso, comenzamos con una valoración exhaustiva e individualizada para conocer tus necesidades y encontrar el origen de tu problema. A partir de ahí, diseñamos un plan de tratamiento totalmente adaptado a ti, que evoluciona según tus avances y las necesidades de cada momento, acompañándote en cada etapa de tu recuperación.",
     cta: "Pedir cita de fisioterapia ↗",
+    ctaUrl: corpo.bookingUrl,
     chapters: [
       {
         slot: "ecografia",
@@ -75,23 +77,23 @@ const acts: Act[] = [
     anchor: "pilates",
     index: "02",
     title: "Pilates Máquina",
-    lead: "Fuerza, control y movilidad sobre el Reformer, en grupos reducidos. No hace falta experiencia.",
+    lead: "Fuerza, control y movilidad sobre el Reformer en grupos reducidos.",
     cta: "Reservar clase de Pilates ↗",
+    ctaUrl: corpo.whatsappUrl,
     chapters: [
       {
         slot: "pilates-1",
         title: "Primera clase",
-        text: "Te explicamos cómo funciona el Reformer antes de empezar. Puedes venir aunque nunca hayas hecho Pilates.",
+        text: "Adaptamos personalmente cada ejercicio",
       },
       {
         slot: "pilates-2",
         title: "Grupo reducido",
-        text: "Pocas personas por clase para poder corregirte de cerca.",
       },
       {
         slot: "pilates-3",
         title: "Progresión",
-        text: "Ajustamos muelles, apoyos y ejercicios a medida que avanzas. La máquina te sostiene y te da resistencia a la vez.",
+        text: "Adaptamos muelles y ejercicios a medida que avanzas",
       },
     ],
   },
@@ -151,11 +153,11 @@ const ActSection = ({ act }: { act: Act }) => {
               </figure>
               <p className="pausa-chapter-act">{act.index}.{index + 1} · {act.title}</p>
               <h3>{chapter.title}</h3>
-              <p className="pausa-chapter-text">{chapter.text}</p>
+              {chapter.text && <p className="pausa-chapter-text">{chapter.text}</p>}
               {index === act.chapters.length - 1 && (
                 <a
                   className={`pausa-button${act.id === "fisio" ? " pausa-button--dark" : ""}`}
-                  href={corpo.bookingUrl}
+                  href={act.ctaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
