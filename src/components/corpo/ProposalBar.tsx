@@ -4,6 +4,8 @@ const proposals = [
   { path: "/", label: "Dúo" },
   { path: "/pausa", label: "Pausa" },
   { path: "/mosaico", label: "Mosaico" },
+  { path: "/collage", label: "Collage" },
+  { path: "/paneles", label: "Paneles" },
 ];
 
 /**

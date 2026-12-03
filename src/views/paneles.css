@@ -1,0 +1,65 @@
+/* Propuesta «Paneles»: vistas fijas con una tira de píldoras y arcos que avanza al hacer scroll. */
+.paneles-page { --panel-h: calc(100svh - var(--pausa-nav) - 5.5rem); --tone-beige: #dccfb3; --tone-cream: #eadfca; --tone-green: #4b7059; }
+
+.paneles-view { position: relative; scroll-margin-top: 0; }
+.paneles-view--eco { background: var(--pausa-beige); color: var(--pausa-ink); --tone: var(--tone-beige); }
+.paneles-view--rest { background: var(--pausa-cream); color: var(--pausa-ink); --tone: var(--tone-cream); }
+.paneles-view--pilates { background: var(--pausa-deep); color: var(--pausa-cream); --tone: var(--tone-green); }
+.paneles-view--eco a:focus-visible, .paneles-view--rest a:focus-visible { outline-color: var(--pausa-green); }
+
+.paneles-sticky { align-items: center; display: flex; height: 100svh; isolation: isolate; overflow: hidden; position: sticky; top: 0; }
+/* Un disco grande de tono propio que va más despacio que la tira, para dar profundidad */
+.paneles-sticky::before { aspect-ratio: 1; background: var(--tone); border-radius: 50%; content: ""; left: 8vw; position: absolute; top: 50%; translate: calc(var(--p, 0) * -14vw) -50%; width: clamp(30rem, 70vw, 66rem); z-index: -1; }
+.paneles-track { align-items: center; display: flex; gap: clamp(1rem, 2vw, 2.25rem); height: var(--panel-h); margin-top: calc(var(--pausa-nav) - 1.5rem); padding: 0 var(--pausa-gutter); will-change: transform; }
+
+/* Texto de la vista: es el primer panel de la tira */
+.paneles-text { align-self: center; flex: none; width: clamp(20rem, 33vw, 34rem); }
+.paneles-text h2 { font-size: clamp(2.4rem, 4.4vw, 4.2rem); letter-spacing: -0.02em; line-height: 1; }
+.paneles-text p { font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.6; margin: 1.4rem 0 0; opacity: 0.9; text-wrap: pretty; }
+.paneles-text .pausa-button { margin-top: 2rem; }
+
+/* Panel: marco alto (píldora o arco, alternando) y su texto debajo, con un trazo fino */
+.paneles-panel { display: flex; flex: none; flex-direction: column; height: 100%; margin: 0; position: relative; width: clamp(16rem, 24vw, 28rem); }
+.paneles-view--eco .paneles-panel { width: clamp(20rem, 34vw, 40rem); }
+.paneles-frame { background: var(--pausa-green); border-radius: 999px; flex: 1; min-height: 0; overflow: hidden; position: relative; }
+.paneles-panel:nth-of-type(even) .paneles-frame { border-radius: 999px 999px 18px 18px; }
+.paneles-frame img, .paneles-frame video { position: absolute; inset: 0; transition: scale 1600ms var(--pausa-ease); }
+.paneles-panel figcaption { border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); margin-top: 0.9rem; min-height: 5.2rem; padding-top: 0.8rem; }
+.paneles-panel h3 { font-family: "Prata", Georgia, serif; font-size: clamp(1.25rem, 1.7vw, 1.6rem); font-weight: 400; line-height: 1.15; margin: 0; }
+.paneles-panel p { font-size: clamp(0.85rem, 0.95vw, 0.95rem); line-height: 1.5; margin: 0.45rem 0 0; max-width: 28rem; opacity: 0.85; text-wrap: pretty; }
+
+/* Cierre de la tira de fisioterapia: el botón de cita */
+.paneles-end { align-self: center; display: flex; flex: none; justify-content: center; padding: 0 clamp(1rem, 3vw, 3rem); }
+
+/* Barra de avance de la vista */
+.paneles-bar { background: color-mix(in srgb, currentColor 22%, transparent); bottom: 1.75rem; height: 2px; left: var(--pausa-gutter); position: absolute; right: var(--pausa-gutter); }
+.paneles-bar > span { background: currentColor; display: block; height: 100%; transform: scaleX(0); transform-origin: left; }
+
+/* Entrada: el panel se abre desde la izquierda según llega a la pantalla */
+@keyframes paneles-open { from { clip-path: inset(0 45% 0 0); opacity: 0; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+.paneles-panel.paneles-reveal { clip-path: inset(0 45% 0 0); opacity: 0; }
+.paneles-panel.paneles-reveal.is-visible { animation: paneles-open 1200ms var(--pausa-ease) calc(var(--i) * 120ms) both; }
+.paneles-panel.paneles-reveal .paneles-frame img, .paneles-panel.paneles-reveal .paneles-frame video { scale: 1.16; }
+.paneles-panel.paneles-reveal.is-visible .paneles-frame img, .paneles-panel.paneles-reveal.is-visible .paneles-frame video { scale: 1; transition-delay: calc(var(--i) * 120ms); }
+.paneles-text.paneles-reveal, .paneles-end.paneles-reveal { opacity: 0; transform: translateX(-24px); transition: opacity 900ms var(--pausa-ease), transform 900ms var(--pausa-ease); }
+.paneles-text.paneles-reveal.is-visible, .paneles-end.paneles-reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .paneles-panel.paneles-reveal { clip-path: none; opacity: 1; }
+  .paneles-panel.paneles-reveal.is-visible { animation: none; }
+  .paneles-text.paneles-reveal, .paneles-end.paneles-reveal { opacity: 1; transform: none; }
+  .paneles-panel.paneles-reveal .paneles-frame img, .paneles-panel.paneles-reveal .paneles-frame video { scale: 1; }
+}
+
+/* Móvil: sin fijar nada; la tira se desliza con el dedo y cada panel se detiene al centro */
+@media (max-width: 860px) {
+  .paneles-page { --panel-h: 68svh; }
+  .paneles-sticky { align-items: flex-start; height: auto; overflow-x: auto; overscroll-behavior-x: contain; padding: 3.5rem 0 4.5rem; position: relative; scroll-padding-inline: var(--pausa-gutter); scroll-snap-type: x proximity; scrollbar-width: none; }
+  .paneles-sticky::-webkit-scrollbar { display: none; }
+  .paneles-sticky::before { left: -20vw; top: 55%; width: 150vw; translate: 0 -50%; }
+  .paneles-track { align-items: stretch; height: auto; margin-top: 0; transform: none !important; }
+  .paneles-text { align-self: flex-start; scroll-snap-align: start; width: min(84vw, 26rem); }
+  .paneles-panel, .paneles-view--eco .paneles-panel { height: var(--panel-h); scroll-snap-align: center; width: 76vw; }
+  .paneles-end { align-items: center; width: 70vw; }
+  .paneles-bar { display: none; }
+}

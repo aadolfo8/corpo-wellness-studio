@@ -36,3 +36,5 @@ Unsplash (licencia Unsplash, uso comercial gratuito, sin atribución obligatoria
 
 - ecografia-invasiva.jpg: https://commons.wikimedia.org/wiki/File:Dry_Needling_on_forearm_2.jpg (CC BY-SA 4.0)
 - fisio-presoterapia.jpg: https://commons.wikimedia.org/wiki/File:IPK.JPG (CC BY-SA 4.0)
+- fisio-readaptacion.jpg: https://unsplash.com/photos/ZSKxQlX6--k
+- fisio-atm.jpg: Unsplash, id de imagen photo-1652555857144-778d8ff93836

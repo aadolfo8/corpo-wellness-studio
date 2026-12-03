@@ -1,0 +1,108 @@
+/* Propuesta «Collage»: arcos y píldoras sobre grandes discos de tono propio; el texto va debajo de cada foto. */
+.collage-page {
+  --tone-beige: #dccfb3;
+  --tone-cream: #eadfca;
+  --tone-green: #4b7059;
+}
+
+.collage-view { align-items: center; display: grid; gap: clamp(1.5rem, 3vw, 3rem); isolation: isolate; min-height: 100svh; overflow: hidden; padding: calc(var(--pausa-nav) + 1.5rem) var(--pausa-gutter) 3rem; position: relative; scroll-margin-top: 0; }
+.collage-view--eco { background: var(--pausa-beige); color: var(--pausa-ink); grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3.4fr); }
+.collage-view--rest { background: var(--pausa-cream); color: var(--pausa-ink); grid-template-rows: 1fr auto; }
+.collage-view--pilates { background: var(--pausa-deep); color: var(--pausa-cream); grid-template-columns: minmax(0, 4.4fr) minmax(0, 6fr); }
+.collage-view--eco a:focus-visible, .collage-view--rest a:focus-visible { outline-color: var(--pausa-green); }
+
+/* Disco de tono detrás de las fotos: da cuerpo a la vista sin añadir elementos */
+.collage-view::before { aspect-ratio: 1; border-radius: 50%; content: ""; position: absolute; z-index: -1; }
+.collage-view--eco::before { background: var(--tone-beige); right: -12vw; top: 50%; translate: 0 -46%; width: clamp(30rem, 62vw, 62rem); }
+.collage-view--rest::before { background: var(--tone-cream); bottom: -34vw; left: 50%; translate: -50% 0; width: clamp(38rem, 86vw, 90rem); }
+.collage-view--pilates::before { background: var(--tone-green); right: -10vw; top: 50%; translate: 0 -48%; width: clamp(30rem, 60vw, 60rem); }
+
+/* Texto de cada vista */
+.collage-intro { align-self: center; }
+.collage-intro h2 { font-size: clamp(2.4rem, 4.4vw, 4.2rem); letter-spacing: -0.02em; line-height: 1; }
+.collage-intro p { font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.6; margin: 1.4rem 0 0; max-width: 34rem; opacity: 0.9; text-wrap: pretty; }
+.collage-intro .pausa-button { margin-top: 2rem; }
+
+/* Cada foto: marco en arco o píldora y su texto debajo, con un trazo fino de separación */
+.collage-photo { display: flex; flex-direction: column; margin: 0; position: relative; }
+.collage-frame { background: var(--pausa-green); border-radius: 999px 999px 18px 18px; flex: 1; min-height: 0; overflow: hidden; position: relative; }
+.collage-frame img, .collage-frame video { position: absolute; inset: 0; transition: scale 1600ms var(--pausa-ease); }
+.collage-photo figcaption { border-top: 1px solid currentColor; margin-top: 0.9rem; min-height: 5.2rem; padding-top: 0.8rem; }
+.collage-photo h3 { font-family: "Prata", Georgia, serif; font-size: clamp(1.25rem, 1.7vw, 1.6rem); font-weight: 400; line-height: 1.15; margin: 0; }
+.collage-photo p { font-size: clamp(0.85rem, 0.95vw, 0.95rem); line-height: 1.5; margin: 0.45rem 0 0; max-width: 28rem; opacity: 0.85; text-wrap: pretty; }
+.collage-photo figcaption { border-top-color: color-mix(in srgb, currentColor 35%, transparent); }
+
+/* Fisioterapia 1: la ecografía de consulta grande, la invasiva más baja y pisándola */
+.collage-eco { align-self: start; height: min(80svh, 48rem); }
+.collage-eco-invasiva { align-self: end; height: min(66svh, 40rem); margin-left: -3.5rem; z-index: 2; }
+.collage-eco-invasiva .collage-frame { border-radius: 999px; outline: 12px solid var(--pausa-beige); }
+.collage-eco figcaption { padding-right: 4rem; }
+
+/* Fisioterapia 2: cinco marcos en cascada, de distinta altura y anchura */
+.collage-cascade { align-items: flex-end; display: flex; gap: clamp(0.75rem, 1.6vw, 1.75rem); height: 100%; min-height: 0; }
+.collage-cascade .collage-photo { flex: 1 1 0; min-width: 0; }
+.collage-cascade-1 { flex-grow: 1.1 !important; height: min(66svh, 36rem); }
+.collage-cascade-2 { flex-grow: 0.9 !important; height: min(54svh, 30rem); margin-bottom: 5svh; }
+.collage-cascade-3 { flex-grow: 1.2 !important; height: min(72svh, 40rem); }
+.collage-cascade-4 { flex-grow: 0.9 !important; height: min(56svh, 31rem); margin-bottom: 7svh; }
+.collage-cascade-5 { flex-grow: 1.05 !important; height: min(64svh, 35rem); }
+.collage-cascade-2 .collage-frame, .collage-cascade-4 .collage-frame { border-radius: 999px; }
+.collage-cta { justify-self: end; margin-top: 1.5rem; }
+
+/* Pilates: tres marcos escalonados que se solapan */
+.collage-fan { height: min(80svh, 48rem); position: relative; }
+.collage-fan .collage-photo { position: absolute; }
+.collage-fan-1 { height: 78%; left: 0; top: 12%; width: 36%; z-index: 1; }
+.collage-fan-2 { height: 64%; left: 37%; top: 0; width: 30%; z-index: 2; }
+.collage-fan-2 .collage-frame { border-radius: 999px; outline: 10px solid var(--pausa-deep); }
+.collage-fan-3 { bottom: 0; height: 80%; right: 0; width: 34%; z-index: 3; }
+.collage-fan-3 .collage-frame { outline: 10px solid var(--pausa-deep); }
+
+/* Entrada: el marco se abre de abajo arriba y la foto asienta; cada uno con su retardo */
+@keyframes collage-open { from { clip-path: inset(45% 0 0 0); opacity: 0; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+.collage-photo.collage-reveal { clip-path: inset(45% 0 0 0); opacity: 0; }
+.collage-photo.collage-reveal.is-visible { animation: collage-open 1300ms var(--pausa-ease) calc(var(--i) * 140ms) both; }
+.collage-photo.collage-reveal .collage-frame img, .collage-photo.collage-reveal .collage-frame video { scale: 1.18; }
+.collage-photo.collage-reveal.is-visible .collage-frame img, .collage-photo.collage-reveal.is-visible .collage-frame video { scale: 1; transition-delay: calc(var(--i) * 140ms); }
+.collage-intro.collage-reveal { opacity: 0; transform: translateY(24px); transition: opacity 900ms var(--pausa-ease), transform 900ms var(--pausa-ease); }
+.collage-intro.collage-reveal.is-visible { opacity: 1; transform: none; }
+
+/* Las fotos se desplazan a distinta velocidad al bajar (solo donde el navegador lo permite) */
+@supports (animation-timeline: view()) {
+  @keyframes collage-drift { from { translate: 0 var(--drift, 3svh); } to { translate: 0 calc(var(--drift, 3svh) * -1); } }
+  .collage-photo { animation: collage-drift linear both; animation-timeline: view(); }
+  .collage-photo.is-visible { animation: collage-open 1300ms var(--pausa-ease) calc(var(--i) * 140ms) both, collage-drift linear both; animation-timeline: auto, view(); }
+  .collage-eco-invasiva, .collage-cascade-2, .collage-cascade-4, .collage-fan-3 { --drift: 6svh; }
+  .collage-eco, .collage-cascade-3, .collage-fan-1 { --drift: 2svh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collage-photo.collage-reveal { clip-path: none; opacity: 1; }
+  .collage-photo, .collage-photo.is-visible { animation: none !important; }
+  .collage-intro.collage-reveal { opacity: 1; transform: none; }
+  .collage-photo.collage-reveal .collage-frame img, .collage-photo.collage-reveal .collage-frame video { scale: 1; }
+}
+
+@media (max-width: 1100px) and (min-width: 861px) {
+  .collage-view--eco { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .collage-view--eco .collage-intro { grid-column: 1 / -1; }
+}
+
+/* Móvil: una columna; los marcos se alternan de lado y se solapan un poco */
+@media (max-width: 860px) {
+  .collage-view { display: flex; flex-direction: column; gap: 1.5rem; min-height: 0; padding-bottom: 3.5rem; padding-top: calc(var(--pausa-nav) + 2.5rem); }
+  .collage-view::before { width: 130vw; }
+  .collage-view--eco::before { right: -50vw; top: 55%; }
+  .collage-view--pilates::before { right: -60vw; top: 60%; }
+  .collage-photo, .collage-eco, .collage-eco-invasiva { height: 66svh; margin: 0; width: 100%; }
+  .collage-eco-invasiva { align-self: flex-end; width: 84%; }
+  .collage-cascade { align-items: stretch; flex-direction: column; gap: 1.5rem; height: auto; }
+  .collage-cascade .collage-photo { flex: none !important; height: 62svh !important; margin: 0 !important; }
+  .collage-cascade-2, .collage-cascade-4 { align-self: flex-end; width: 84%; }
+  .collage-cta { justify-self: stretch; margin-top: 0.5rem; width: 100%; }
+  .collage-fan { display: flex; flex-direction: column; gap: 1.5rem; height: auto; }
+  .collage-fan .collage-photo { bottom: auto !important; height: 62svh !important; left: auto !important; position: relative; right: auto !important; top: auto !important; width: 100% !important; }
+  .collage-fan-2 { align-self: flex-end; width: 84% !important; }
+  .collage-photo { animation: none !important; }
+  .collage-photo.is-visible { animation: collage-open 1300ms var(--pausa-ease) both !important; }
+}

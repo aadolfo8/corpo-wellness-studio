@@ -84,14 +84,16 @@ pantallas pasan a una columna y los vídeos cargan solo sus metadatos hasta que 
 
 ## Propuestas alternativas
 
-Además de Dúo, que es la portada, hay dos propuestas con las mismas fotos, vídeos, colores y datos,
-para comparar otros enfoques. Llevan `noindex` y un selector flotante para saltar entre las tres.
+Además de Dúo, que es la portada, hay otras propuestas con las mismas fotos, vídeos, colores y datos,
+para comparar otros enfoques. Llevan `noindex` y un selector flotante para saltar entre ellas.
 
 | Ruta | Propuesta | Idea |
 |---|---|---|
 | `/` | **Dúo** | Portada partida en dos y una pantalla por servicio. |
 | `/pausa` | **Pausa** | Oscura y lenta: vídeo a pantalla completa que alterna fisio y Pilates, frase con fotos dentro del texto, capítulos con una imagen fija que cambia al bajar y cierre con el logotipo a todo lo ancho. |
 | `/mosaico` | **Mosaico** | Clara y modular: todo en teselas, un selector «¿por dónde empiezo?» que orienta hacia fisioterapia, Pilates o WhatsApp, y una cinta de fotos en movimiento. |
+| `/collage` | **Collage** | Mismos textos y fotos que Pausa. Cada vista llena la pantalla con fotos en forma de hoja que se solapan y se mueven a distinta velocidad. Fisioterapia en dos vistas (las dos ecografías, y el resto) y Pilates en una. |
+| `/paneles` | **Paneles** | Mismos textos y fotos que Pausa. Cada vista se queda fija y el scroll desliza una tira de paneles de foto a sangre; en móvil se desliza con el dedo. Mismas tres vistas que Collage. |
 
 ## Fotos y vídeos
 

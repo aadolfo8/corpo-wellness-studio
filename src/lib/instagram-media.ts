@@ -15,6 +15,8 @@ export type MediaSlot =
   | "fisio-diatermia"
   | "fisio-ondas"
   | "fisio-presoterapia"
+  | "fisio-readaptacion"
+  | "fisio-atm"
   | "ecografia"
   | "ecografia-invasiva"
   | "clinica";
