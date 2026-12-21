@@ -97,3 +97,18 @@
   .foco-location .pausa-map { min-height: clamp(13rem, 30svh, 18rem); border-radius: 1.25rem; }
   .foco-scroll .pausa-footer { padding-block: 1rem; }
 }
+
+/* Foco II alterna los lados: en Pilates la foto va a la izquierda y el título a la derecha. */
+@media (min-width: 861px) {
+  .foco.foco-scroll #pilates { grid-template-columns: 1fr 37%; }
+  .foco.foco-scroll #pilates .foco-intro { grid-column: 2; }
+  .foco.foco-scroll #pilates figure { inset: 0 30% 0 0; padding: 4vw 24vw 6rem var(--pausa-gutter); }
+  .foco.foco-scroll #pilates figure::before {
+    background: linear-gradient(270deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 92%, transparent) 14%, transparent 42%),
+      linear-gradient(transparent 27%, rgb(28 25 19 / .14) 40%, rgb(23 24 19 / .62) 66%, rgb(23 24 19 / .89) 97%);
+  }
+  .foco.foco-scroll #pilates figure img:nth-child(3) {
+    inset: 0 auto 0 0;
+    mask-image: linear-gradient(270deg, transparent, black 32%);
+  }
+}

@@ -76,7 +76,6 @@
 .umbral.foco-scroll .pausa-footer { padding-inline: var(--edge); background: var(--pausa-deep); }
 
 @media (max-width: 860px) {
-  .umbral.pausa-page { --pausa-nav: 96px; }
   .umbral.foco-scroll .pausa-contact-copy { padding: 0; }
   .umbral .pausa-hero { padding: calc(var(--pausa-nav) + 15svh) calc(var(--edge) + .75rem) 5.5rem; }
   .umbral .compact-cover { inset-inline: .75rem; border-radius: 50% 50% 0 0 / 28% 28% 0 0; }

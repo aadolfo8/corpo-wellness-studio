@@ -15,6 +15,12 @@ import { scrollToHashLink } from "@/lib/smooth-scroll";
 import "./pausa.css";
 import "./compact.css";
 
+const sections = [
+  { id: "fisioterapia", label: "Fisioterapia" },
+  { id: "pilates", label: "Pilates" },
+  { id: "contacto", label: "Contacto" },
+];
+
 type PausaFrameProps = {
   variant: "foco" | "foco-scroll" | "arco" | "umbral";
   children: ReactNode;
@@ -41,13 +47,28 @@ export const PausaFrame = ({ variant, children }: PausaFrameProps) => {
   const contact = useRef<HTMLDialogElement>(null);
   const { focus, autoplay, choose } = useHeroFocus();
   const [scrolled, setScrolled] = useState(false);
+  const [section, setSection] = useState("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      if (!continuous) return;
+      // La sección activa es la última que ha pasado la mitad de la pantalla; al final de la página, siempre Contacto.
+      const atEnd = window.scrollY > 40 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const passed = sections.filter(({ id }) => {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        return top !== undefined && top <= window.innerHeight / 2;
+      });
+      setSection(atEnd ? "contacto" : passed[passed.length - 1]?.id ?? "");
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [continuous]);
 
   const address = <address>{corpo.addressLines[0]}<br />{corpo.addressLines[1]}</address>;
   const map = <CorpoMap variant="pausa" className="pausa-map" />;
@@ -101,11 +122,11 @@ export const PausaFrame = ({ variant, children }: PausaFrameProps) => {
           <CorpoLogo className="pausa-logo" showTagline={false} />
         </a>
         <nav aria-label="Secciones">
-          <a href="#fisioterapia">Fisioterapia</a>
-          <a href="#pilates">Pilates</a>
-          {continuous ? <a href="#contacto">Contacto</a> : (
-            <button onClick={() => contact.current?.showModal()} aria-haspopup="dialog">Contacto</button>
-          )}
+          {sections.map(({ id, label }) => !continuous && id === "contacto" ? (
+            <button key={id} onClick={() => contact.current?.showModal()} aria-haspopup="dialog">{label}</button>
+          ) : (
+            <a key={id} href={`#${id}`} aria-current={section === id ? "location" : undefined}>{label}</a>
+          ))}
         </nav>
         <a className="pausa-button pausa-button--small" href={corpo.bookingUrl} target="_blank" rel="noopener noreferrer">Pedir cita ↗</a>
       </header>

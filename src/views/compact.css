@@ -2,6 +2,13 @@
 .compact-more { display: none; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
 .compact button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .compact .pausa-nav button { font-size: .92rem; font-weight: 500; }
+.compact .pausa-nav nav a { position: relative; padding-block: .75rem; }
+.compact .pausa-nav nav a::after {
+  content: ""; position: absolute; inset: auto 0 .4rem; height: 2px;
+  background: currentColor; transform: scaleX(0); transition: transform .35s var(--pausa-ease);
+}
+.compact .pausa-nav nav a[aria-current] { opacity: 1; font-weight: 700; }
+.compact .pausa-nav nav a[aria-current]::after { transform: scaleX(1); }
 .compact .pausa-hero-index { display: flex; align-items: center; justify-content: space-between; }
 .compact .pausa-hero-switch a:not(.is-active) { opacity: .8; }
 .compact-cover { position: relative; }
@@ -25,7 +32,7 @@ body:has(.compact-dialog[open]) { overflow: hidden; }
 @media (max-width: 860px) {
   .compact-extra { display: none; }
   .compact-more { display: inline; }
-  .compact { --pausa-nav: 96px; }
+  .compact.pausa-page { --pausa-nav: 96px; }
   .compact .pausa-nav { grid-template-rows: 54px 42px; gap: 0; }
   .compact .pausa-nav nav { display: flex; grid-area: 2 / 1 / 3 / -1; justify-content: space-between; gap: .5rem; }
   .compact .pausa-nav nav > * { padding-block: .75rem; }

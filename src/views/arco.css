@@ -110,7 +110,6 @@
 .arco .pausa-footer { padding-inline: var(--edge); background: var(--pausa-deep); color: var(--pausa-cream); }
 
 @media (max-width: 860px) {
-  .arco.pausa-page { --pausa-nav: 96px; }
   .arco .pausa-hero {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto minmax(12rem, 1fr) auto;
