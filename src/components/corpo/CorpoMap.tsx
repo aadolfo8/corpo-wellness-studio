@@ -5,7 +5,7 @@ import { corpo } from "@/lib/corpo";
 import "./corpo-map.css";
 
 type CorpoMapProps = {
-  variant: "duo" | "pausa" | "mosaico";
+  variant: "duo" | "pausa";
   className?: string;
 };
 

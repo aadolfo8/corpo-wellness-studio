@@ -31,9 +31,8 @@ Corpo es una clínica de barrio que hace dos cosas: **fisioterapia** (con ecógr
 y **Pilates Máquina** en grupos reducidos. La web tiene un único trabajo: que quien llega
 entienda en segundos cuál de las dos busca, dónde está la clínica y cómo pedir cita.
 
-Por eso no hay menús profundos ni páginas de relleno. Es una sola página con una portada
-partida en dos, una pantalla por servicio y una de contacto. Cada pantalla mide exactamente
-lo que la ventana bajo la barra de navegación.
+La portada es **Foco II**. El selector inferior permite comparar Foco II, Arco y Umbral.
+Las ilustraciones y el recorrido que se describen a continuación corresponden a **Dúo**.
 
 > [!NOTE]
 > La reserva se hace en la plataforma de la clínica
@@ -84,16 +83,18 @@ pantallas pasan a una columna y los vídeos cargan solo sus metadatos hasta que 
 
 ## Propuestas alternativas
 
-Además de Dúo, que es la portada, hay otras propuestas con las mismas fotos, vídeos, colores y datos,
-para comparar otros enfoques. Llevan `noindex` y un selector flotante para saltar entre ellas.
+Las propuestas de Foco parten de la estética de Pausa. Las alternativas llevan `noindex`.
+El selector solo muestra las tres primeras; las demás se conservan en su ruta.
 
 | Ruta | Propuesta | Idea |
 |---|---|---|
-| `/` | **Dúo** | Portada partida en dos y una pantalla por servicio. |
-| `/pausa` | **Pausa** | Oscura y lenta: vídeo a pantalla completa que alterna fisio y Pilates, frase con fotos dentro del texto, capítulos con una imagen fija que cambia al bajar y cierre con el logotipo a todo lo ancho. |
-| `/mosaico` | **Mosaico** | Clara y modular: todo en teselas, un selector «¿por dónde empiezo?» que orienta hacia fisioterapia, Pilates o WhatsApp, y una cinta de fotos en movimiento. |
-| `/collage` | **Collage** | Mismos textos y fotos que Pausa. Cada vista llena la pantalla con fotos en forma de hoja que se solapan y se mueven a distinta velocidad. Fisioterapia en dos vistas (las dos ecografías, y el resto) y Pilates en una. |
-| `/paneles` | **Paneles** | Mismos textos y fotos que Pausa. Cada vista se queda fija y el scroll desliza una tira de paneles de foto a sangre; en móvil se desliza con el dedo. Mismas tres vistas que Collage. |
+| `/` y `/foco-scroll` | **Foco II** | Recorrido vertical con galerías automáticas que dan más tiempo a las dos ecografías. |
+| `/arco` | **Arco** | Portada en arco y galerías de Foco II con el texto fuera de las fotos. |
+| `/umbral` | **Umbral** | Las fotos inmersivas de Foco II vistas a través del arco de Arco. |
+| `/pausa` | **Pausa** | Portada con dos fotos y capítulos que cambian al bajar. |
+| `/savia` | **Savia** | Recorrido vertical con todos los tratamientos, Pilates y contacto a la vista. |
+| `/foco` | **Foco** | Acceso directo a cada servicio y galería navegable con flechas. |
+| `/duo` | **Dúo** | Portada partida en dos y una pantalla por servicio. |
 
 ## Fotos y vídeos
 
@@ -153,24 +154,27 @@ src/assets/instagram/
 
 ```
 src/
-  pages/                   rutas de Astro: /, /pausa, /mosaico, 404, robots.txt y sitemap.xml
+  pages/                   rutas de Astro: /, /arco, /umbral, /pausa, /savia, /foco, /foco-scroll, /duo, 404, robots.txt y sitemap.xml
   layouts/Base.astro       <head>: metadatos, Open Graph, JSON-LD de la clínica y fuentes
   views/
-    Duo.tsx · duo.css      la web principal: portada, fisioterapia, Pilates y contacto
-    Pausa.tsx · pausa.css  propuesta alternativa oscura y cinematográfica
-    Mosaico.tsx · mosaico.css  propuesta alternativa en teselas
+    Pausa.tsx · pausa.css  propuesta Pausa y estilos base
+    PausaFrame.tsx         portada y contacto compartidos por Foco, Foco II, Arco y Umbral
+    arco.css               variante editorial de Foco II
+    umbral.css             mezcla de Foco II y Arco
+    Foco.tsx · FocoScroll.tsx   versiones por vistas y por scroll
+    Duo.tsx · duo.css      propuesta con portada partida
   components/corpo/
     CorpoLogo.tsx          logotipo en SVG
     CorpoMap.tsx           mapa de Leaflet que se carga al verse
     CorpoMedia.tsx         foto o vídeo de un hueco, con reserva
-    ProposalBar.tsx        selector entre propuestas (solo en las alternativas)
+    ProposalBar.tsx        selector entre propuestas
   lib/corpo.ts             datos de contacto de la clínica
   lib/instagram-media.ts   descubre los medios de src/assets/instagram
   lib/smooth-scroll.ts     desplazamiento suave de los enlaces internos
   hooks/use-reveal.ts      entrada escalonada de las secciones
   assets/instagram/        fotos y vídeos de la página
   index.css                reset mínimo y estilos de la 404
-public/                    iconos, manifiesto, imagen para compartir y _redirects
+public/                    iconos, manifiesto e imagen para compartir
 astro.config.mjs           URL del sitio (SITE_URL / URL de Netlify) e integración de React
 PRODUCT.md                 propósito, público y compromisos de marca
 ```

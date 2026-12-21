@@ -1,17 +1,11 @@
 import "./proposal-bar.css";
 
 const proposals = [
-  { path: "/", label: "Dúo" },
-  { path: "/pausa", label: "Pausa" },
-  { path: "/mosaico", label: "Mosaico" },
-  { path: "/collage", label: "Collage" },
-  { path: "/paneles", label: "Paneles" },
+  { path: "/", label: "Foco II" },
+  { path: "/arco", label: "Arco" },
+  { path: "/umbral", label: "Umbral" },
 ];
 
-/**
- * Selector flotante para comparar las propuestas de diseño. Solo aparece en las rutas alternativas;
- * esas páginas llevan noindex desde el layout para no competir con la portada.
- */
 export const ProposalBar = ({ current }: { current: string }) => (
   <nav className="proposal-bar" aria-label="Propuestas de diseño">
     <span className="proposal-bar-label">Propuesta</span>

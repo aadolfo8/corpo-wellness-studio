@@ -11,5 +11,6 @@ const site = (process.env.SITE_URL || process.env.URL || "https://corpo-wellness
 export default defineConfig({
   site,
   integrations: [react()],
+  devToolbar: { enabled: false },
   server: { port: 8080, host: true },
 });

@@ -12,6 +12,9 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/newsreader": "^5.3.1",
+    "@fontsource/prata": "^5.3.1",
     "astro": "^7.4.12",
     "leaflet": "^1.9.4",
     "lucide-react": "^0.462.0",

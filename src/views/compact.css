@@ -1,0 +1,38 @@
+.compact button { cursor: pointer; }
+.compact-more { display: none; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.compact button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.compact .pausa-nav button { font-size: .92rem; font-weight: 500; }
+.compact .pausa-hero-index { display: flex; align-items: center; justify-content: space-between; }
+.compact .pausa-hero-switch a:not(.is-active) { opacity: .8; }
+.compact-cover { position: relative; }
+.compact-cover > div { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+.compact-cover .is-active { opacity: 1; }
+.compact figure { isolation: isolate; overflow: hidden; position: relative; color: var(--pausa-cream); }
+.compact figure img { position: absolute; inset: 0; z-index: -2; animation: develop .65s var(--pausa-ease); }
+@keyframes develop { from { opacity: .55; transform: scale(1.05); } }
+.compact figure::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 35%, rgb(17 30 22 / .9)); }
+.compact h3 { font: 400 clamp(1.65rem, 3vw, 3.2rem)/1.2 "Prata", serif; letter-spacing: -.025em; }
+.compact figcaption p { max-width: 39ch; margin-top: .6rem; font-size: 1.1rem; text-wrap: pretty; }
+
+body:has(.compact-dialog[open]) { overflow: hidden; }
+.compact-dialog { padding: 0; width: min(94vw, 76rem); max-height: 90svh; background: var(--pausa-deep); color: var(--pausa-cream); }
+.compact-dialog::backdrop { background: rgb(17 30 22 / .72); }
+.compact-dialog .pausa-contact { min-height: 0; }
+.compact-dialog .pausa-contact-copy { padding: 3.5rem 2rem; }
+.compact-dialog .pausa-footer { padding: 1.5rem 2rem; }
+.compact-close { position: sticky; float: right; top: 1rem; margin: 1rem 1rem -4rem 0; z-index: 1100; background: var(--pausa-deep); padding: .8rem; border-radius: 50%; }
+
+@media (max-width: 860px) {
+  .compact-extra { display: none; }
+  .compact-more { display: inline; }
+  .compact { --pausa-nav: 96px; }
+  .compact .pausa-nav { grid-template-rows: 54px 42px; gap: 0; }
+  .compact .pausa-nav nav { display: flex; grid-area: 2 / 1 / 3 / -1; justify-content: space-between; gap: .5rem; }
+  .compact .pausa-nav nav > * { padding-block: .75rem; }
+  .compact .pausa-hero { padding-top: calc(var(--pausa-nav) + 1.5rem); gap: 1.5rem; }
+  .compact .pausa-hero-switch { margin-top: 1.5rem; }
+  .compact .pausa-hero-switch strong { font-size: clamp(1.08rem, 4.65vw, 1.6rem); }
+  .compact .pausa-eyebrow { font-size: .7rem; }
+  .compact .pausa-contact-copy { padding-inline: 1.25rem; }
+  .compact .pausa-map { min-height: 32svh; }
+}

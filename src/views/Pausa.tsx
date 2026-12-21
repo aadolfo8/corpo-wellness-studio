@@ -121,7 +121,7 @@ const Pausa = () => {
   return (
     <main ref={pageRef} className="pausa-page" onClick={scrollToHashLink}>
       <header className={`pausa-nav${scrolled ? " is-solid" : ""}`}>
-        <a href="/pausa" className="pausa-logo-link" aria-label="Clínica Corpo, inicio">
+        <a href="/" className="pausa-logo-link" aria-label="Clínica Corpo, inicio">
           <CorpoLogo className="pausa-logo" showTagline={false} />
         </a>
         <nav aria-label="Secciones">

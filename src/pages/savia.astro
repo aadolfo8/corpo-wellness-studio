@@ -1,0 +1,119 @@
+---
+import { Image } from "astro:assets";
+import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import Base from "@/layouts/Base.astro";
+import { CorpoLogo } from "@/components/corpo/CorpoLogo";
+import { ProposalBar } from "@/components/corpo/ProposalBar";
+import { corpo } from "@/lib/corpo";
+import { acts } from "@/lib/pausa-content";
+// Edward Muntinga, Unsplash: 8qwYA4INVCk (horizontal) y YidaiQHHmlM (vertical).
+import cover from "@/assets/savia-portada.webp";
+import portrait from "@/assets/savia-movil.webp";
+// Ahmet Kurt, Unsplash: 0xn-8kRWOhE.
+import reformer from "@/assets/savia-reformer.webp";
+import ultrasound from "@/assets/instagram/ecografia.jpg";
+import "@fontsource/prata/latin-400.css";
+import "@fontsource/newsreader/latin-400-italic.css";
+import prata from "@fontsource/prata/files/prata-latin-400-normal.woff2?url";
+import newsreader from "@fontsource/newsreader/files/newsreader-latin-400-italic.woff2?url";
+import "@/views/savia.css";
+
+const [fisio, pilates] = acts;
+---
+
+<Base title="Propuesta Savia | Clínica Corpo" noindex>
+  <Fragment slot="fonts">
+    <link rel="preload" href={prata} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={newsreader} as="font" type="font/woff2" crossorigin />
+  </Fragment>
+  <div class="savia" id="inicio">
+    <header class="savia-nav">
+      <a href="#inicio" aria-label="Clínica Corpo, inicio"><CorpoLogo showTagline={false} /></a>
+      <nav aria-label="Secciones">
+        <a href="#fisioterapia">Fisioterapia</a>
+        <a href="#pilates">Pilates</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="savia-cta" href={corpo.bookingUrl}>Pedir cita <ArrowUpRight aria-hidden="true" /></a>
+    </header>
+
+    <main>
+      <section class="savia-cover" aria-labelledby="titular">
+        <picture>
+          <source media="(orientation: portrait)" srcset={portrait.src} />
+          <img src={cover.src} width={cover.width} height={cover.height} alt="" fetchpriority="high" />
+        </picture>
+        <div class="savia-wrap">
+          <div>
+            <p><MapPin size={16} aria-hidden="true" /> Ronda Sur, Murcia</p>
+            <h1 id="titular">Fisioterapia <em>y Pilates Máquina</em></h1>
+          </div>
+          <a class="savia-seal" href="#fisioterapia" aria-label="Clínica Corpo · Fisio &amp; Pilates · Bajar a Fisioterapia">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <defs><path id="savia-ring" d="M60 12a48 48 0 1 1 0 96a48 48 0 1 1 0-96" /></defs>
+              <text><textPath href="#savia-ring" textLength="301">CLÍNICA CORPO · FISIO &amp; PILATES ·&#160;</textPath></text>
+            </svg>
+            <ArrowDown strokeWidth={1.3} aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
+      <section class="savia-fisio savia-wrap" id={fisio.anchor} aria-labelledby="titulo-fisio">
+        <div class="savia-story">
+          <h2 id="titulo-fisio">{fisio.title}</h2>
+          <p>{fisio.lead}</p>
+          <figure>
+            <Image src={ultrasound} width={960} format="webp" alt="Manejo del ecógrafo durante una valoración de fisioterapia" />
+          </figure>
+        </div>
+        <div class="savia-treatments">
+          <ul>
+            {fisio.chapters.map(({ title, text }) => (
+              <li>
+                <h3>{title}</h3>
+                {text && <p>{text}</p>}
+              </li>
+            ))}
+          </ul>
+          <a class="savia-link" href={fisio.ctaUrl}>{fisio.cta}</a>
+        </div>
+      </section>
+
+      <section class="savia-pilates" id={pilates.anchor} aria-labelledby="titulo-pilates">
+        <div class="savia-wrap">
+          <figure>
+            <img src={reformer.src} width={reformer.width} height={reformer.height}
+              loading="lazy" alt="Ejercicio de Pilates con las correas del Reformer" />
+          </figure>
+          <div>
+            <h2 id="titulo-pilates">Pilates <em>Máquina</em></h2>
+            <p>{pilates.lead}</p>
+            <ol>
+              {pilates.chapters.map(({ title, text }) => (
+                <li><h3>{title}</h3>{text && <p>{text}</p>}</li>
+              ))}
+            </ol>
+            <a class="savia-cta" href={pilates.ctaUrl}>{pilates.cta}</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contacto" class="savia-wrap savia-contact">
+      <div>
+        <h2>Ven a vernos.</h2>
+        <a class="savia-phone" href={corpo.phoneUrl}>{corpo.phone}</a>
+      </div>
+      <address>
+        {corpo.addressLines[0]}<br />{corpo.addressLines[1]}<br />
+        <a class="savia-link" href={corpo.directionsUrl}>Cómo llegar ↗</a>
+      </address>
+      <div class="savia-social">
+        <a href={corpo.emailUrl}>{corpo.email}</a>
+        <a href={corpo.whatsappUrl}>WhatsApp ↗</a>
+        <a href={corpo.instagramUrl}>@clinicacorpomurcia ↗</a>
+      </div>
+    </footer>
+    <ProposalBar current="/savia" />
+  </div>
+</Base>

@@ -1,0 +1,99 @@
+.foco-scroll .pausa-hero-index svg { transform: rotate(45deg); }
+.foco-scroll .foco-service {
+  --surface: var(--pausa-deep);
+  scroll-margin-top: var(--pausa-nav);
+  min-height: calc(100svh - var(--pausa-nav));
+  padding-top: 3rem;
+  background: var(--surface);
+}
+.foco-scroll #fisioterapia { --surface: var(--pausa-cream); color: var(--pausa-ink); }
+.foco-scroll #fisioterapia h2 { color: var(--pausa-deep); }
+.foco-scroll #fisioterapia a:focus-visible { outline-color: var(--pausa-deep); }
+.foco-scroll .foco-intro h2 { margin-top: 0; line-height: 1.08; }
+.foco-scroll .foco-intro p { max-width: 36ch; }
+.foco-scroll .foco-service figure::before {
+  background: linear-gradient(90deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 92%, transparent) 14%, transparent 42%),
+    linear-gradient(transparent 27%, rgb(28 25 19 / .14) 40%, rgb(23 24 19 / .62) 66%, rgb(23 24 19 / .89) 97%);
+}
+.foco-scroll .foco-service figure img { animation: none; opacity: 0; transition: opacity .85s ease; }
+.foco-scroll .foco-service figure img.is-current { opacity: 1; }
+.foco-scroll #fisioterapia figure img:first-child { object-position: 50% 62%; }
+.foco-scroll #fisioterapia figure img:nth-child(3) { object-position: 60% 30%; }
+.foco-scroll #fisioterapia figure img:nth-child(5) { object-position: 45% 12%; }
+.foco-scroll #pilates figure img:nth-child(3) { object-position: 50% 22%; }
+@media (min-width: 861px) {
+  .foco-scroll #pilates figure { container-type: size; }
+  .foco-scroll #pilates figure img:nth-child(3) {
+    left: auto;
+    width: min(100%, 96cqh);
+    mask-image: linear-gradient(90deg, transparent, black 32%);
+  }
+}
+.foco-scroll .foco-service figcaption > div { animation: pausa-rise .6s var(--pausa-ease); }
+.foco-scroll .pausa-nav.is-solid ~ .proposal-bar { display: none; }
+.foco-scroll .foco-controls { gap: .75rem; margin-top: 1rem; }
+.foco-scroll .foco-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-color: transparent;
+}
+.foco-scroll .foco-controls button svg { width: 18px; height: 18px; }
+.foco-scroll .foco-counter { position: relative; font-size: .82rem; }
+.foco-progress {
+  position: absolute;
+  inset: auto 0 -.4rem;
+  height: 1px;
+  background: rgb(245 239 227 / .3);
+}
+.foco-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--pausa-cream);
+  transform-origin: left;
+  animation: pausa-progress linear both;
+}
+.foco-scroll .pausa-contact {
+  min-height: 0;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--pausa-gutter);
+  gap: 3vw;
+}
+.foco-scroll .pausa-contact-copy { padding: 0; }
+.foco-scroll .pausa-contact .pausa-eyebrow { display: flex; align-items: center; gap: .9rem; }
+.foco-scroll .pausa-contact .pausa-eyebrow::before { content: ""; width: 3rem; height: 1px; background: currentColor; }
+.foco-scroll .pausa-contact h2 { font: italic 400 clamp(3rem, 6vw, 6rem)/1.1 "Newsreader", serif; color: var(--pausa-deep); }
+.foco-scroll .pausa-phone { margin: 1.25rem 0 .45rem; font: 400 clamp(2rem, 3vw, 3rem)/1.1 "Newsreader", serif; }
+.foco-scroll .pausa-mail { display: block; width: fit-content; color: var(--pausa-muted); font-weight: 400; text-decoration-color: #4b705966 !important; }
+.foco-scroll .pausa-mail:hover { color: var(--pausa-deep); }
+.foco-scroll .pausa-contact-actions { display: flex; }
+.foco-location { display: flex; flex-direction: column; gap: 1.25rem; }
+.foco-location .pausa-map { flex: 1; min-height: clamp(16rem, 24vw, 23rem); border-radius: 2rem; overflow: hidden; }
+.foco-location > div:last-child { display: flex; align-items: center; gap: .8rem; color: var(--pausa-deep); }
+.foco-location address { margin: 0; font-size: .92rem; }
+.foco-location a { display: inline-flex; gap: .25rem; align-items: center; margin-left: auto; font-size: .92rem; font-weight: 600; white-space: nowrap; }
+.foco-location a:hover { text-decoration: underline; text-underline-offset: .25rem; }
+.foco-scroll .pausa-footer { padding-block: 1.5rem; gap: .5rem; }
+.foco-scroll .pausa-footer-logo { height: 22px; }
+.foco-scroll .pausa-footer > div { font-size: .8rem; }
+@media (max-width: 1050px) {
+  .foco-location > div:last-child { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: .5rem; }
+  .foco-location a { grid-column: 2; margin: 0; justify-self: start; }
+}
+@media (max-width: 860px) {
+  .foco-scroll .proposal-bar-label { display: none; }
+  .foco-scroll .foco-service { padding-top: 1.5rem; }
+  .foco-scroll .foco-intro p { max-width: 100%; }
+  .foco-scroll .foco-service figure { min-height: 25rem; padding-bottom: 2rem; }
+  .foco-scroll #pilates figure img:nth-child(2) { object-position: right center; }
+  .foco-scroll #fisioterapia figure img:nth-child(2) { object-position: 32% center; }
+  .foco-scroll .foco-service figure::before {
+    background: linear-gradient(var(--surface), transparent 25%, rgb(21 22 17 / .12) 36%, rgb(21 22 17 / .88) 95%);
+  }
+  .foco-scroll .pausa-contact { display: flex; flex-direction: column; gap: 2rem; }
+  .foco-scroll .pausa-contact-copy { align-self: stretch; }
+  .foco-scroll .pausa-contact-actions .pausa-button { padding-inline: 1rem; min-height: 44px; font-size: .92rem; }
+  .foco-location .pausa-map { min-height: clamp(13rem, 30svh, 18rem); border-radius: 1.25rem; }
+  .foco-scroll .pausa-footer { padding-block: 1rem; }
+}

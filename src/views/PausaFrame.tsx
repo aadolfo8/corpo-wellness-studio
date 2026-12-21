@@ -1,36 +1,46 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import heroFisioPhoto from "@/assets/pausa-hero-fisio.webp";
-import heroPilatesPhoto from "@/assets/pausa-hero-pilates.webp";
+// Fotos de referencia de Unsplash (https://unsplash.com/license).
+// Jakub Klucký · https://unsplash.com/photos/oAvwAKFiU7Q
+import focoFisio from "@/assets/foco-fisio.webp";
+// Ahmet Kurt · https://unsplash.com/photos/2sXYx7sd-kg
+import focoPilates from "@/assets/foco-pilates.webp";
 import { CorpoLogo } from "@/components/corpo/CorpoLogo";
 import { CorpoMap } from "@/components/corpo/CorpoMap";
 import { ProposalBar } from "@/components/corpo/ProposalBar";
 import { useHeroFocus } from "@/hooks/use-hero-focus";
-import { useReveal } from "@/hooks/use-reveal";
+import { ArrowDownRight, ArrowUpRight, MapPin, X } from "lucide-react";
 import { corpo } from "@/lib/corpo";
 import { heroItems, heroTitles, ROTATE_MS } from "@/lib/pausa-content";
 import { scrollToHashLink } from "@/lib/smooth-scroll";
 import "./pausa.css";
+import "./compact.css";
 
 type PausaFrameProps = {
-  /** Ruta de la propuesta, para el selector flotante y el logo. */
-  path: string;
-  /** Clase extra del contenedor, para colgar los estilos de cada propuesta. */
-  className: string;
-  /** Elementos que aparecen al entrar en pantalla (`is-visible`). */
-  revealSelector: string;
-  /** Las vistas de fisioterapia y Pilates. */
+  variant: "foco" | "foco-scroll" | "arco" | "umbral";
   children: ReactNode;
 };
 
-/**
- * Marco compartido de las propuestas derivadas de Pausa: barra superior, portada con el titular
- * que cambia, contacto y pie. Cada propuesta solo aporta las vistas de los servicios.
- */
-export const PausaFrame = ({ path, className, revealSelector, children }: PausaFrameProps) => {
-  const pageRef = useRef<HTMLElement>(null);
+export const ServiceLead = ({ text }: { text: string }) => {
+  const [expanded, setExpanded] = useState(false);
+  const cut = text.indexOf(". ") + 1;
+  if (!cut) return <p>{text}</p>;
+  return (
+    <p>
+      {text.slice(0, cut)}
+      <span className={expanded ? "" : "compact-extra"}>{text.slice(cut)}</span>{" "}
+      <button className="compact-more" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        {expanded ? "Leer menos" : "Leer más"}
+      </button>
+    </p>
+  );
+};
+
+export const PausaFrame = ({ variant, children }: PausaFrameProps) => {
+  const continuous = variant !== "foco";
+  const photos = { fisio: focoFisio, pilates: focoPilates };
+  const contact = useRef<HTMLDialogElement>(null);
   const { focus, autoplay, choose } = useHeroFocus();
   const [scrolled, setScrolled] = useState(false);
-  useReveal(pageRef, revealSelector);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -39,26 +49,77 @@ export const PausaFrame = ({ path, className, revealSelector, children }: PausaF
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const address = <address>{corpo.addressLines[0]}<br />{corpo.addressLines[1]}</address>;
+  const map = <CorpoMap variant="pausa" className="pausa-map" />;
+  const contactContent = (
+    <>
+      <section id="contacto" className="pausa-contact" aria-labelledby="pausa-contact-title">
+        <div className="pausa-contact-copy">
+          <p className="pausa-eyebrow">Contacto</p>
+          <h2 id="pausa-contact-title">Ven a vernos.</h2>
+          <a className="pausa-phone" href={corpo.phoneUrl}>{corpo.phone}</a>
+          {!continuous && address}
+          <a className="pausa-mail" href={corpo.emailUrl}>{corpo.email}</a>
+          <div className="pausa-contact-actions">
+            <a className="pausa-button pausa-button--dark" href={corpo.bookingUrl} target="_blank" rel="noopener noreferrer">Pedir cita ↗</a>
+            <a className="pausa-button pausa-button--ghost" href={corpo.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            {!continuous && <a className="pausa-button pausa-button--ghost" href={corpo.directionsUrl} target="_blank" rel="noopener noreferrer">Cómo llegar</a>}
+          </div>
+        </div>
+        {continuous ? (
+          <div className="foco-location">
+            {map}
+            <div>
+              <MapPin size={20} strokeWidth={1.5} aria-hidden="true" />
+              {address}
+              <a href={corpo.directionsUrl} target="_blank" rel="noopener noreferrer">
+                Cómo llegar <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        ) : map}
+      </section>
+      <footer className="pausa-footer">
+        <CorpoLogo className="pausa-footer-logo" showTagline={false} />
+        <div>
+          {!continuous && <span>Fisioterapia y Pilates Máquina en Ronda Sur, Murcia</span>}
+          <a href={corpo.instagramUrl} target="_blank" rel="noopener noreferrer">@clinicacorpomurcia ↗</a>
+        </div>
+        {!continuous && <small className="foco-credits">
+          Fotos: <a href="https://commons.wikimedia.org/wiki/File:Dry_Needling_on_forearm_2.jpg">Azoma</a>
+          {" y "}<a href="https://commons.wikimedia.org/wiki/File:IPK.JPG">Enter</a>
+          {" · "}<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+        </small>}
+      </footer>
+    </>
+  );
+
   return (
-    <main ref={pageRef} className={`pausa-page ${className}`} onClick={scrollToHashLink}>
+    <main className={`pausa-page compact ${variant === "foco-scroll" ? "foco" : variant}${continuous ? " foco-scroll" : ""}`} onClick={continuous ? scrollToHashLink : undefined}>
       <header className={`pausa-nav${scrolled ? " is-solid" : ""}`}>
-        <a href={path} className="pausa-logo-link" aria-label="Clínica Corpo, inicio">
+        <a href="#inicio" className="pausa-logo-link" aria-label="Clínica Corpo, inicio">
           <CorpoLogo className="pausa-logo" showTagline={false} />
         </a>
         <nav aria-label="Secciones">
           <a href="#fisioterapia">Fisioterapia</a>
           <a href="#pilates">Pilates</a>
-          <a href="#contacto">Contacto</a>
+          {continuous ? <a href="#contacto">Contacto</a> : (
+            <button onClick={() => contact.current?.showModal()} aria-haspopup="dialog">Contacto</button>
+          )}
         </nav>
         <a className="pausa-button pausa-button--small" href={corpo.bookingUrl} target="_blank" rel="noopener noreferrer">Pedir cita ↗</a>
       </header>
 
-      <section className="pausa-hero" aria-labelledby="pausa-title">
+      <section id="inicio" className="pausa-hero" aria-labelledby="pausa-title">
         <div className="pausa-hero-content">
           <p className="pausa-eyebrow">Clínica Corpo · Ronda Sur, Murcia</p>
-          <h1 id="pausa-title" key={focus}>
-            <em>{heroTitles[focus]}</em>
-          </h1>
+          {variant === "arco" ? (
+            <h1 id="pausa-title">Fisioterapia <em>y Pilates Máquina</em></h1>
+          ) : (
+            <h1 id="pausa-title" key={focus}>
+              <em>{heroTitles[focus]}</em>
+            </h1>
+          )}
 
           <ul className="pausa-hero-switch" style={{ "--rotate": `${ROTATE_MS}ms` } as CSSProperties}>
             {heroItems.map((item) => (
@@ -69,7 +130,7 @@ export const PausaFrame = ({ path, className, revealSelector, children }: PausaF
                   onMouseEnter={() => choose(item.id)}
                   onFocus={() => choose(item.id)}
                 >
-                  <span className="pausa-hero-index">{item.index}</span>
+                  <span className="pausa-hero-index">{item.index}<ArrowDownRight aria-hidden size={19} /></span>
                   <strong>{item.title}</strong>
                   <span>{item.text}</span>
                 </a>
@@ -78,15 +139,13 @@ export const PausaFrame = ({ path, className, revealSelector, children }: PausaF
           </ul>
         </div>
 
-        <div className="pausa-reels" aria-hidden="true">
+        <div className="compact-cover" aria-hidden="true">
           {heroItems.map((item) => (
             <div
               key={item.id}
-              className={`pausa-reel pausa-reel--${item.id}${focus === item.id ? " is-active" : ""}`}
-              onMouseEnter={() => choose(item.id)}
+              className={focus === item.id ? "is-active" : ""}
             >
-              <img src={item.id === "fisio" ? heroFisioPhoto.src : heroPilatesPhoto.src} alt="" loading="eager" decoding="async" fetchPriority="high" />
-              <span className="pausa-reel-label">{item.title}</span>
+              <img src={photos[item.id].src} alt="" loading="eager" decoding="async" fetchPriority={focus === item.id ? "high" : "auto"} />
             </div>
           ))}
         </div>
@@ -94,31 +153,13 @@ export const PausaFrame = ({ path, className, revealSelector, children }: PausaF
 
       {children}
 
-      <section id="contacto" data-scroll-align="start" className="pausa-contact" aria-labelledby="pausa-contact-title">
-        <div className="pausa-contact-copy">
-          <p className="pausa-eyebrow">Contacto</p>
-          <h2 id="pausa-contact-title">Ven a vernos.</h2>
-          <a className="pausa-phone" href={corpo.phoneUrl}>{corpo.phone}</a>
-          <address>{corpo.addressLines[0]}<br />{corpo.addressLines[1]}</address>
-          <a className="pausa-mail" href={corpo.emailUrl}>{corpo.email}</a>
-          <div className="pausa-contact-actions">
-            <a className="pausa-button pausa-button--dark" href={corpo.bookingUrl} target="_blank" rel="noopener noreferrer">Pedir cita ↗</a>
-            <a className="pausa-button pausa-button--ghost" href={corpo.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a className="pausa-button pausa-button--ghost" href={corpo.directionsUrl} target="_blank" rel="noopener noreferrer">Cómo llegar</a>
-          </div>
-        </div>
-        <CorpoMap variant="pausa" className="pausa-map" />
-      </section>
-
-      <footer className="pausa-footer">
-        <CorpoLogo className="pausa-footer-logo" showTagline={false} />
-        <div>
-          <span>Fisioterapia y Pilates Máquina en Ronda Sur, Murcia</span>
-          <a href={corpo.instagramUrl} target="_blank" rel="noopener noreferrer">@clinicacorpomurcia ↗</a>
-        </div>
-      </footer>
-
-      <ProposalBar current={path} />
+      {continuous ? contactContent : (
+        <dialog ref={contact} className="compact-dialog" aria-labelledby="pausa-contact-title">
+          <button className="compact-close" onClick={() => contact.current?.close()} aria-label="Cerrar contacto"><X /></button>
+          {contactContent}
+        </dialog>
+      )}
+      <ProposalBar current={variant === "foco-scroll" ? "/" : `/${variant}`} />
     </main>
   );
 };

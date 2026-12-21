@@ -205,8 +205,10 @@ const Duo = () => {
         <span>Fisioterapia y Pilates Máquina en Ronda Sur, Murcia</span>
         <a href={corpo.instagramUrl} target="_blank" rel="noopener noreferrer">@clinicacorpomurcia ↗</a>
       </footer>
+      <ProposalBar current="/duo" />
     </main>
   );
 };
 
 export default Duo;
+import { ProposalBar } from "@/components/corpo/ProposalBar";

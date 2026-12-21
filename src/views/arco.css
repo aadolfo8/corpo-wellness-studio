@@ -1,0 +1,148 @@
+.arco.pausa-page {
+  --paper: #faf6ed;
+  --rule: rgb(58 92 72 / .28);
+  --edge: clamp(1.25rem, 6vw, 8rem);
+  background: var(--paper);
+  color: var(--pausa-deep);
+}
+.arco .pausa-nav {
+  background: var(--paper);
+  color: var(--pausa-deep);
+  padding-inline: var(--edge);
+}
+.arco .pausa-nav.is-solid { background: var(--paper); border-bottom: 1px solid var(--rule); }
+.arco .pausa-nav .pausa-button { background: var(--pausa-deep); color: var(--paper) !important; }
+.arco .pausa-nav .pausa-button:hover { background: var(--pausa-green); }
+.arco .pausa-nav a:focus-visible, .arco .pausa-hero a:focus-visible { outline-color: var(--pausa-deep); }
+.arco .pausa-hero {
+  display: grid;
+  padding-inline: var(--edge);
+  grid-template-columns: 1.1fr 1fr;
+  gap: 5vw;
+}
+.arco .pausa-hero h1 {
+  font: 400 clamp(4rem, min(7.7vw, 13svh), 10rem)/.97 "Newsreader", serif;
+  letter-spacing: -.05em;
+}
+.arco .pausa-hero h1 em { color: var(--pausa-green); }
+.arco .pausa-hero-switch { gap: 1.5rem; }
+.arco .pausa-hero-switch a { border-color: var(--rule); }
+.arco .pausa-hero-switch a::before { background: var(--pausa-green); }
+.arco .pausa-hero-switch strong { font: 400 clamp(1.3rem, 2vw, 2.4rem)/1.2 "Newsreader", serif; }
+.arco .pausa-hero-switch a > span:last-child { font-size: .88rem; }
+.arco .compact-cover {
+  width: min(100%, 66svh);
+  height: clamp(26rem, 72svh, 54vw);
+  justify-self: end;
+  border-radius: 50% 50% .4rem .4rem / min(20vw, 33svh) min(20vw, 33svh) .4rem .4rem;
+}
+.arco .compact-cover::before {
+  content: "";
+  position: absolute;
+  inset: -1rem 1rem 1rem -1rem;
+  border: 1px solid var(--rule);
+  border-radius: inherit;
+}
+.arco .compact-cover > div { border-radius: inherit; overflow: hidden; }
+.arco .compact-cover img { object-position: 43% center; }
+
+/* La foto y el pie de foto comparten columna, sin texto sobre la imagen. */
+.arco.foco-scroll .foco-service {
+  grid-template-columns: 1fr 1.32fr;
+  gap: 5vw;
+  min-height: 0;
+  padding: clamp(3rem, 6vw, 7rem) var(--edge);
+}
+.arco #fisioterapia { grid-template-columns: 1.32fr 1fr; }
+.arco #fisioterapia .foco-intro { grid-column: 2; grid-row: 1; }
+.arco #pilates { color: var(--pausa-cream); }
+.arco .foco-intro h2 { font-size: clamp(3rem, 6vw, 8rem); margin-bottom: 1rem; }
+.arco .foco-intro .pausa-button { margin-top: 1.5rem; }
+.arco.foco-scroll .foco-service figure {
+  display: grid;
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: clamp(20rem, 33vw, 58svh) auto;
+  gap: 1.4rem 1rem;
+  min-height: 0;
+  padding: 0;
+  color: inherit;
+}
+.arco.foco-scroll #pilates figure { container-type: normal; }
+.arco.foco-scroll .foco-service figure::before { content: none; }
+.arco .foco-service figure img {
+  grid-area: 1 / 1 / 2 / -1;
+  border-radius: .4rem 9vw .4rem .4rem;
+}
+.arco #pilates figure img { border-radius: 9vw .4rem .4rem; }
+/* Díptico para conservar el encuadre vertical del ejercicio completo. */
+.arco.foco-scroll #pilates figure img:nth-child(3) {
+  width: 61%;
+  inset: 0 auto auto 0;
+  mask-image: none;
+  object-position: center 35%;
+}
+.arco #pilates figure::after {
+  content: "";
+  grid-area: 1 / 1 / 2 / -1;
+  justify-self: end;
+  width: 37%;
+  border-radius: .4rem;
+  background: url("../assets/foco-pilates.webp") 70% center / cover;
+  opacity: 0;
+  transition: opacity .85s ease;
+}
+.arco #pilates figure:has(img:nth-child(3).is-current)::after { opacity: 1; }
+.arco .foco-service figcaption {
+  grid-area: 2 / 1;
+  min-height: 7rem;
+  justify-content: start;
+}
+.arco .foco-service h3 { font: 400 clamp(1.6rem, 2.4vw, 3rem)/1.1 "Newsreader", serif; }
+.arco .foco-service figcaption p { font-size: 1rem; line-height: 1.45; margin-top: .35rem; }
+.arco .foco-controls { grid-area: 2 / 2; align-self: start; margin: 0; gap: .25rem; }
+.arco #fisioterapia .foco-controls button:hover { color: var(--paper); background: var(--pausa-deep); }
+.arco #fisioterapia .foco-progress { background: var(--rule); }
+.arco .foco-progress > span { background: currentColor; }
+.arco .pausa-contact { padding-inline: var(--edge); }
+.arco .pausa-footer { padding-inline: var(--edge); background: var(--pausa-deep); color: var(--pausa-cream); }
+
+@media (max-width: 860px) {
+  .arco.pausa-page { --pausa-nav: 96px; }
+  .arco .pausa-hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto minmax(12rem, 1fr) auto;
+    gap: .8rem;
+    padding-block: calc(var(--pausa-nav) + 1rem) 5rem;
+    text-align: center;
+  }
+  .arco .pausa-hero-content { display: contents; }
+  .arco .pausa-hero .pausa-eyebrow { margin: 0; font-size: .65rem; }
+  .arco .pausa-hero h1 { margin: 0 auto; max-width: none; font-size: min(10.8vw, 4rem); }
+  .arco .compact-cover {
+    grid-row: 3;
+    justify-self: center;
+    width: min(96%, 30rem);
+    height: calc(100% - 1rem);
+    max-height: 48svh;
+    border-radius: 50% 50% .3rem .3rem / 45% 45% .3rem .3rem;
+  }
+  .arco .compact-cover::before { inset: -.5rem .5rem .5rem -.5rem; }
+  .arco .pausa-hero-switch { margin: 0; gap: 1rem; text-align: left; }
+  .arco .pausa-hero-switch a { padding-top: .5rem; }
+  .arco .pausa-hero-switch strong { font-size: clamp(1.1rem, 5vw, 1.6rem); }
+  .arco .pausa-hero-switch a > span:last-child { display: none; }
+  .arco.foco-scroll .foco-service { display: flex; align-items: stretch; gap: 1.5rem; padding-block: 2rem; }
+  .arco .foco-intro { padding: 0; }
+  .arco .foco-intro h2 { font-size: clamp(2.6rem, 10vw, 4rem); margin: 0 0 .4rem; }
+  .arco .foco-intro .pausa-button { margin-top: 1rem; }
+  .arco.foco-scroll .foco-service figure {
+    grid-template-rows: clamp(14rem, 72vw, 42svh) auto auto;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .arco .foco-service figcaption { min-height: 6rem; }
+  .arco .foco-controls { grid-area: 3 / 1; justify-self: center; gap: 1rem; }
+}

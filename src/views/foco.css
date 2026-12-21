@@ -1,0 +1,79 @@
+/* El fragmento de la URL elige la vista, también al volver con el navegador. */
+.foco:has(.foco-manual:target) .pausa-hero,
+.foco-manual:not(:target) { display: none; }
+.foco .pausa-hero { display: flex; justify-content: center; text-align: center; position: relative; isolation: isolate; }
+.foco .compact-cover { position: absolute; inset: 0; z-index: -1; }
+.foco .compact-cover > :first-child img { object-position: 50% 87%; }
+.foco .compact-cover::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(rgb(20 40 29 / .68), rgb(23 45 32 / .57) 40%, rgb(14 35 23 / .88));
+}
+.foco .pausa-hero h1 { font-size: clamp(3.1rem, min(9vw, 15svh), 11rem); max-width: 16ch; margin: auto; }
+.foco .pausa-hero h1 em { color: var(--pausa-cream); }
+.foco .pausa-hero-switch { justify-content: center; text-align: left; margin-top: 8svh; }
+.foco .pausa-hero-index svg { transform: rotate(-45deg); }
+.foco-credits { font-size: .8rem; }
+.foco-credits a { text-decoration: underline; text-underline-offset: .2em; }
+.foco-service {
+  display: grid; align-items: center; grid-template-columns: 41% 1fr;
+  min-height: 100svh; isolation: isolate; position: relative;
+  padding: calc(var(--pausa-nav) + 2rem) var(--pausa-gutter) 6rem;
+}
+.foco-intro { animation: pausa-rise .7s var(--pausa-ease); }
+.foco-intro > a:first-child { display: inline-flex; gap: .6rem; align-items: center; font-weight: 500; }
+.foco-intro h2 { font-size: clamp(3.5rem, 7.5vw, 9rem); line-height: .96; letter-spacing: -.04em; margin: 4svh 0 2svh; color: var(--pausa-beige); }
+.foco-intro p { font-size: clamp(1rem, 1.2vw, 1.25rem); max-width: 46ch; line-height: 1.65; text-wrap: pretty; }
+.foco-intro .pausa-button { margin-top: 3svh; }
+.foco-service figure { position: absolute; inset: 0 0 0 30%; z-index: -1; display: flex; flex-direction: column; justify-content: end; padding: 4vw 5vw 6rem 24vw; }
+.foco-service figure::before {
+  background: linear-gradient(90deg, var(--pausa-deep), transparent 58%),
+    linear-gradient(rgb(15 31 22 / .62), transparent 30%, rgb(12 27 19 / .2) 45%, rgb(12 27 19 / .94));
+}
+.foco-service figcaption { min-height: 10rem; display: flex; flex-direction: column; justify-content: end; }
+.foco-controls { display: flex; align-items: center; gap: 1.5rem; margin-top: 2rem; font-variant-numeric: tabular-nums; letter-spacing: .14em; }
+.foco-controls button { border-radius: 50%; padding: 1rem; border: 1px solid; transition: background .25s, color .25s; }
+.foco-controls button:hover { background: var(--pausa-cream); color: var(--pausa-deep); }
+@media (max-width: 860px) {
+  .foco-service { display: flex; flex-direction: column; align-items: stretch; padding: var(--pausa-nav) 0 0; }
+  .foco-intro { padding: 1rem var(--pausa-gutter) 0; }
+  .foco-intro h2 { margin: 1.5rem 0 .5rem; }
+  .foco-intro p { max-width: 100%; line-height: 1.5; }
+  .foco-intro .pausa-button { margin-top: 1rem; min-height: 44px; }
+  .foco-service figure { position: relative; inset: auto; flex: 1; min-height: 26rem; padding: 5rem var(--pausa-gutter) 5rem; }
+  .foco-service figure::before { background: linear-gradient(var(--pausa-deep), transparent 29%, rgb(12 27 19 / .65) 60%, rgb(12 27 19 / .94) 90%); }
+  .foco-controls { margin-top: 1rem; }
+}
+@media (max-width: 860px) and (orientation: portrait) {
+  .foco .pausa-hero {
+    background: linear-gradient(var(--pausa-deep) 36%, #172f23 68%);
+    padding-block: calc(var(--pausa-nav) + clamp(1rem, 3.5svh, 3rem)) 5.5rem;
+    align-items: stretch;
+  }
+  .foco .pausa-hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+  }
+  .foco .pausa-eyebrow { margin-bottom: 1rem; }
+  .foco .pausa-hero h1 {
+    font-size: clamp(2.4rem, min(10.6vw, 5.6svh), 4.8rem);
+    line-height: 1.02;
+    text-wrap: balance;
+    margin: 0 auto;
+  }
+  .foco .pausa-hero-switch { margin-top: auto; }
+  .foco .compact-cover {
+    inset: 20% 0 15%;
+    mask-image: linear-gradient(transparent, black 28% 72%, transparent);
+  }
+  .foco .compact-cover::after {
+    background: linear-gradient(rgb(38 64 47 / .88), rgb(29 52 38 / .08) 36% 65%, rgb(14 35 23 / .88) 94%);
+  }
+  .foco .compact-cover > :first-child img { object-position: 36% 100%; }
+  .foco .compact-cover > :last-child img { object-position: 43% 50%; }
+}
+@media (orientation: portrait) and (max-height: 690px) {
+  .foco .compact-cover { inset-block: 24% 24%; }
+  .foco .pausa-hero { padding-top: calc(var(--pausa-nav) + .75rem); }
+}
